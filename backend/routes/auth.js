@@ -2,7 +2,6 @@ import express from 'express';
 import User from '../models/User.js';
 import { generateToken, protect } from '../middleware/auth.js';
 import { ah, pick, httpError } from '../utils/http.js';
-import passport from '../config/passport.js';
 
 const router = express.Router();
 
@@ -21,18 +20,6 @@ function authPayload(user) {
     token: generateToken(user._id)
   };
 }
-
-// Google Auth Routes
-router.get('/google', passport.authenticate('google', { scope: ['profile', 'email'], session: false }));
-
-router.get('/google/callback',
-  passport.authenticate('google', { session: false, failureRedirect: '/login?error=GoogleAuthFailed' }),
-  (req, res) => {
-    const token = generateToken(req.user._id);
-    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
-    res.redirect(`${frontendUrl}/?token=${token}`);
-  }
-);
 
 // POST /api/auth/register
 // Public sign-up creates tenant accounts. The very first account on a fresh

@@ -7,8 +7,6 @@ import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
-import passport from './config/passport.js';
-
 dotenv.config();
 
 import { connectDB } from './config/db.js';
@@ -52,7 +50,6 @@ app.set('io', io);
 app.use(cors({ origin: allowedOrigins }));
 app.use(express.json({ limit: '15mb' }));
 app.use(express.urlencoded({ extended: true, limit: '15mb' }));
-app.use(passport.initialize());
 
 app.use('/api/auth', authRoutes);
 app.use('/api/ai', aiRoutes);
