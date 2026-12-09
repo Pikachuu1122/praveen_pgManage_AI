@@ -21,6 +21,16 @@ function authPayload(user) {
   };
 }
 
+// DEV ONLY: Reset database - clears all collections
+router.post('/dev/reset-db', ah(async (req, res) => {
+  if (process.env.NODE_ENV === 'production') {
+    throw httpError(403, 'Not allowed in production');
+  }
+  const mongoose = (await import('mongoose')).default;
+  await Promise.all(Object.values(mongoose.connection.collections).map(c => c.deleteMany({})));
+  res.json({ success: true, message: 'Database cleared' });
+}));
+
 // POST /api/auth/register
 // Public sign-up creates tenant accounts. The very first account on a fresh
 // install may be an owner, so a new PG can be set up without the seed data.
