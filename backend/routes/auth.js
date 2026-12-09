@@ -32,10 +32,9 @@ router.post('/dev/reset-db', ah(async (req, res) => {
 }));
 
 // POST /api/auth/register
-// Public sign-up creates tenant accounts. The very first account on a fresh
-// install may be an owner, so a new PG can be set up without the seed data.
+// First user without an owner becomes owner; others become tenant.
 router.post('/register', ah(async (req, res) => {
-  const { name, email, password, phone } = req.body;
+  const { name, email, password, phone, role = 'tenant' } = req.body;
   if (!name?.trim() || !email?.trim() || !password || !phone?.trim()) throw httpError(400, 'Name, email, phone and password are required');
   if (password.length < 6) throw httpError(400, 'Password must be at least 6 characters');
   if (!/^\S+@\S+\.\S+$/.test(email)) throw httpError(400, 'Please enter a valid email');
@@ -44,7 +43,8 @@ router.post('/register', ah(async (req, res) => {
   if (exists) throw httpError(409, 'An account with this email already exists');
 
   const ownerExists = await User.exists({ role: 'owner' });
-  const role = !ownerExists ? 'owner' : 'tenant';
+  // First user with no owner becomes owner; others become tenant
+  const finalRole = (!ownerExists && role === 'owner') ? 'owner' : 'tenant';
 
   const user = await User.create({
     ...pick(req.body, ['gender', 'age', 'preferences']),
