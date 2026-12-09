@@ -74,7 +74,7 @@ export default function LoginPage() {
           <span className="divider grow" /> or continue with <span className="divider grow" />
         </div>
         <a
-          href={`${import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'}/api/auth/google`}
+          href={`${import.meta.env.VITE_BACKEND_URL || 'https://pg-manager-backend-j1i0.onrender.com'}/api/auth/google`}
           className="btn btn-secondary btn-lg btn-block"
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, backgroundColor: '#fff', color: '#333', border: '1px solid #ccc' }}
         >
