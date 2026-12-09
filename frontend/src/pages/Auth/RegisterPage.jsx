@@ -1,13 +1,17 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Lock, Unlock } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import AuthLayout from './AuthLayout';
 
 export default function RegisterPage() {
   const { register } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ name: '', email: '', phone: '', password: '', gender: 'female', age: '', occupation: 'student' });
+  const [form, setForm] = useState({
+    name: '', email: '', phone: '', password: '',
+    gender: 'female', age: '', occupation: 'student',
+    role: 'tenant', ownerKey: ''
+  });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -27,7 +31,9 @@ export default function RegisterPage() {
         password: form.password,
         gender: form.gender,
         age: form.age ? Number(form.age) : undefined,
-        preferences: { occupation: form.occupation }
+        preferences: { occupation: form.occupation },
+        role: form.role,
+        ownerKey: form.ownerKey
       });
       navigate(user.role === 'owner' ? '/owner-dashboard' : '/tenant-dashboard', { replace: true });
     } catch (err) {
@@ -76,9 +82,46 @@ export default function RegisterPage() {
             ))}
           </div>
         </label>
+
+        <label className="field span-2">
+          <span className="label">Account Type</span>
+          <div className="tabs" style={{ width: '100%' }}>
+            {[['tenant', 'Resident'], ['owner', 'PG Owner']].map(([v, l]) => (
+              <button
+                type="button"
+                key={v}
+                className={`tab ${form.role === v ? 'active' : ''}`}
+                style={{ flex: 1 }}
+                onClick={() => setForm(f => ({ ...f, role: v }))}
+              >{l}</button>
+            ))}
+          </div>
+        </label>
+
+        {form.role === 'owner' && (
+          <label className="field span-2">
+            <span className="label">Owner Setup Key <span className="faint">(optional - for first owner)</span></span>
+            <div className="input-group">
+              <Lock size={16} />
+              <input
+                className="input"
+                type="password"
+                value={form.ownerKey}
+                onChange={set('ownerKey')}
+                placeholder="Leave blank for first owner, or enter setup key"
+                autoComplete="new-password"
+              />
+            </div>
+            <p className="small faint">Enter a secure key to claim ownership. First owner can leave blank.</p>
+          </label>
+        )}
+
         <label className="field span-2">
           <span className="label">Password</span>
-          <input className="input" type="password" required minLength={6} value={form.password} onChange={set('password')} placeholder="At least 6 characters" autoComplete="new-password" />
+          <div className="input-group">
+            <Lock size={16} />
+            <input className="input" type="password" required minLength={6} value={form.password} onChange={set('password')} placeholder="At least 6 characters" autoComplete="new-password" />
+          </div>
         </label>
 
         {error && <div className="callout callout-danger small span-2">{error}</div>}

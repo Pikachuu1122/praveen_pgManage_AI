@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// The dev server proxies API and realtime traffic to the backend, so the app
-// works from any host/port without CORS or hard-coded URLs.
+// The dev server proxies API and realtime traffic to the backend
 const BACKEND = process.env.VITE_BACKEND_URL || 'http://localhost:5000'
+const IS_OFFLINE = process.env.VITE_OFFLINE_MODE === 'true'
 
 export default defineConfig({
   plugins: [
@@ -13,7 +13,7 @@ export default defineConfig({
     port: 5173,
     host: true,
     strictPort: true,
-    proxy: {
+    proxy: IS_OFFLINE ? undefined : {
       '/api': { target: BACKEND, changeOrigin: true },
       '/socket.io': { target: BACKEND, ws: true, changeOrigin: true }
     },
@@ -30,10 +30,13 @@ export default defineConfig({
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom'],
-          ui: ['lucide-react']
+          ui: ['lucide-react'],
+          sqlite: ['@capacitor-community/sqlite'],
         }
       }
-    }
+    },
+    // Ensure proper asset paths for Capacitor
+    assetsInlineLimit: 0,
   },
   resolve: {
     alias: {
@@ -46,5 +49,11 @@ export default defineConfig({
       '@context': '/src/context',
       '@routes': '/src/routes',
     }
-  }
+  },
+  define: {
+    'process.env.VITE_OFFLINE_MODE': JSON.stringify(IS_OFFLINE),
+    'process.env.VITE_NATIVE_MODE': JSON.stringify(true),
+  },
+  // For Capacitor, ensure base is relative
+  base: './',
 })
