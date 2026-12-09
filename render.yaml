@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: pg-manager-backend
+    env: node
+    region: singapore
+    plan: free
+    buildCommand: npm install --prefix backend
+    startCommand: npm start --prefix backend
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: USE_EMBEDDED_DB
+        value: "true"
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_BASE_URL
+        value: "https://openrouter.ai/api/v1"
+      - key: AI_MODEL
+        value: "openai/gpt-4o-mini"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: FRONTEND_URL
+        value: "https://magnificent-marigold-c28abc.netlify.app"

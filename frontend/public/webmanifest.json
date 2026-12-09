@@ -1,0 +1,29 @@
+{
+  "name": "PG Manager AI",
+  "short_name": "PG Manager",
+  "description": "AI-first PG & hostel management: rent, rooms, complaints, menus and visitors with an assistant that speaks 5 Indian languages.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#c8174f",
+  "icons": [
+    {
+      "src": "/build_icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/build_icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/build_icon.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ],
+  "lang": "en-IN",
+  "categories": ["productivity", "lifestyle"],
+  "orientation": "portrait-primary"
+}
