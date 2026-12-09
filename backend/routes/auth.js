@@ -34,7 +34,8 @@ router.post('/register', ah(async (req, res) => {
   if (exists) throw httpError(409, 'An account with this email already exists');
 
   const ownerExists = await User.exists({ role: 'owner' });
-  const role = req.body.role === 'owner' && !ownerExists ? 'owner' : 'tenant';
+  const isFirstUser = !(await User.exists({}));
+  const role = (req.body.role === 'owner' || isFirstUser) && !ownerExists ? 'owner' : 'tenant';
 
   const user = await User.create({
     ...pick(req.body, ['gender', 'age', 'preferences']),
