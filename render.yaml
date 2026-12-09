@@ -11,17 +11,23 @@ services:
         value: production
       - key: PORT
         value: "10000"
+      - key: GOOGLE_CLIENT_ID
+        value: 932334884812-oill2bqt0taq4m932cj73p810glc16aq.apps.googleusercontent.com
+      - key: GOOGLE_CLIENT_SECRET
+        value: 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
+      - key: GOOGLE_CALLBACK_URL
+        value: https://pg-manager-backend-j1i0.onrender.com/api/auth/google/callback
       - key: JWT_SECRET
-        generateValue: true
+        value: your-super-secret-jwt-key-change-in-production-2024
+      - key: FRONTEND_URL
+        value: https://praveen-pgmanage-ai-o26q.netlify.app
       - key: USE_EMBEDDED_DB
         value: "true"
       - key: AI_API_KEY
-        sync: false
+        value: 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
       - key: AI_BASE_URL
-        value: "https://openrouter.ai/api/v1"
+        value: https://openrouter.ai/api/v1
       - key: AI_MODEL
-        value: "openai/gpt-4o-mini"
+        value: openai/gpt-4o-mini
       - key: GEMINI_API_KEY
-        sync: false
-      - key: FRONTEND_URL
-        value: "https://magnificent-marigold-c28abc.netlify.app"
+        value: AQ.Ab8RN6IRSCN5oBJB_P2kbBp6pKlti-_QPZaUkU9q5Mo8jnqG_A
