@@ -14,6 +14,15 @@ export function AuthProvider({ children }) {
   }, []);
 
   useEffect(() => {
+    // Check for token in URL (from Google Auth redirect)
+    const params = new URLSearchParams(window.location.search);
+    const urlToken = params.get('token');
+    if (urlToken) {
+      localStorage.setItem(TOKEN_KEY, urlToken);
+      // Clean up URL
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
     if (!localStorage.getItem(TOKEN_KEY)) {
       setLoading(false);
       return;
